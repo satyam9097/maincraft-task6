@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<div id="cart"></div>
+
+<h2 id="total"></h2>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function render(){
+let html="";
+let total=0;
+
+cart.forEach((item,index)=>{
+total += item.price * item.qty;
+
+html += `
+<div class="card">
+<h3>${item.name}</h3>
+<p>₹${item.price}</p>
+
+<button onclick="changeQty(${index},1)">+</button>
+${item.qty}
+<button onclick="changeQty(${index},-1)">-</button>
+
+<button onclick="remove(${index})">Remove</button>
+</div>
+`;
+});
+
+document.getElementById("cart").innerHTML = html;
+document.getElementById("total").innerText = "Total: ₹"+total;
+}
+
+function changeQty(i,val){
+cart[i].qty += val;
+
+if(cart[i].qty <= 0){
+cart.splice(i,1);
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+render();
+}
+
+function remove(i){
+cart.splice(i,1);
+localStorage.setItem("cart", JSON.stringify(cart));
+render();
+}
+
+render();
+</script>
+
+</body>
+</html>
